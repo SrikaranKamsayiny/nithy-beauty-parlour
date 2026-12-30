@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check that the generated API types are up to date
+        run: npm run api:types && git diff --exit-code -- src/lib/api/schema.d.ts
+      - run: npm run lint
+      # The build is not checked here: it loads content from the API, which lives in another repository.
+      - run: npm run typecheck

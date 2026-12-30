@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* Ivory, blush, rose and brown: one step deeper than usual for this style, so text stays easy to read. */
+@theme {
+  --font-sans: var(--font-mulish);
+  --font-serif: var(--font-cormorant);
+  --color-ivory: #f1e7dd;
+  --color-sand: #e3d3c6;
+  --color-blush: #d9b5ac;
+  --color-rose: #8c4a4a;
+  --color-gold: #7d5a28;
+  --color-line: #cdb8a9;
+  --color-muted: #5e4a41;
+  --color-ink: #33221c;
+  --color-petal: #e5b9ae;
+}
+
+@layer base {
+  html {
+    @apply bg-ivory font-sans text-ink antialiased;
+    scroll-padding-top: 6rem;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-medium text-balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-rose);
+    outline-offset: 3px;
+  }
+}
+
+@utility page-width {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Brown areas. Focus rings turn light so they stay visible. */
+@utility on-dark {
+  background-color: var(--color-ink);
+  color: var(--color-ivory);
+
+  & :focus-visible {
+    outline-color: var(--color-petal);
+  }
+}
+
+@utility input {
+  width: 100%;
+  border: 1px solid var(--color-muted);
+  background-color: #fffaf5;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+
+  &[aria-invalid] {
+    border-color: var(--color-rose);
+    border-width: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
