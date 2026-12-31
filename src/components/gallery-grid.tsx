@@ -2,7 +2,7 @@
 
 import { ChevronLeftIcon, ChevronRightIcon, XIcon } from "lucide-react";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import type { GalleryPhoto } from "@/lib/api/catalogue";
 
 const control = "grid size-12 cursor-pointer place-items-center bg-ivory text-ink hover:bg-petal";
@@ -12,6 +12,12 @@ export function GalleryGrid({ photos, canFilter }: { photos: GalleryPhoto[]; can
   const dialog = useRef<HTMLDialogElement>(null);
   const [album, setAlbum] = useState<string | null>(null);
   const [openIndex, setOpenIndex] = useState(0);
+
+  // Next.js keeps a page after the visitor leaves it. A photo left open would come back inside the page, under the footer.
+  useLayoutEffect(() => {
+    const viewer = dialog.current;
+    return () => viewer?.close();
+  }, []);
 
   const albums = [...new Map(photos.filter((p) => p.serviceSlug).map((p) => [p.serviceSlug, p.serviceName])).entries()];
   const shown = album ? photos.filter((p) => p.serviceSlug === album) : photos;
