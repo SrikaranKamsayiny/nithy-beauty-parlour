@@ -1,3 +1,4 @@
+import { FlowerIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
@@ -15,17 +16,19 @@ export function ButtonLink({ look, ...props }: ComponentProps<typeof Link> & { l
   return <Link {...props} className={buttonStyle(look)} />;
 }
 
-/** A photo that fills its frame. The caller sets the shape with an aspect-ratio class. */
+/** A photo that fills its frame, or a plain flower until there is one. The caller sets the shape with an aspect-ratio class. */
 export function Photo({ path, alt, sizes, priority, className = "" }: {
   path: string | null; alt: string | null; sizes: string; priority?: boolean; className?: string;
 }) {
   return (
     <div className={`relative overflow-hidden bg-sand ${className}`}>
-      {path && (
+      {path ? (
         <Image
           src={path} alt={alt ?? ""} fill sizes={sizes} className="object-cover"
           loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"}
         />
+      ) : (
+        <FlowerIcon aria-hidden strokeWidth={1} className="absolute inset-0 m-auto size-20 text-rose opacity-60" />
       )}
     </div>
   );

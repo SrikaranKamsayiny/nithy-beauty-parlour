@@ -12,8 +12,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const { businessName } = await getSiteSettings();
   return {
     metadataBase: new URL(env.siteUrl()),
-    title: { default: `${businessName}: bridal, makeup, hair and threading`, template: `%s | ${businessName}` },
-    description: "Bridal dressing, birthday makeup, hairstyles and eyebrow threading.",
+    title: { default: `${businessName}: bridal, beauty, hair and sarees`, template: `%s | ${businessName}` },
+    description: "Bridal makeovers, facials, waxing, threading, hair, mehandi, aari works, gel nails and saree draping.",
     openGraph: { type: "website", siteName: businessName },
   };
 }

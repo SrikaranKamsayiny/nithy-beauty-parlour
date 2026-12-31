@@ -6,14 +6,12 @@ import { bridalSlug, getServices, getTreatments } from "@/lib/api/catalogue";
 
 export const metadata: Metadata = {
   title: "Services and prices",
-  description: "Birthday makeup, hairstyles, eyebrow threading and bridal dressing, with prices.",
+  description: "Bridal makeovers, facials, waxing, threading, hair, mehandi, aari works, gel nails and saree draping.",
   alternates: { canonical: "/services" },
 };
 
 export default async function ServicesPage() {
-  const [all, treatments] = await Promise.all([getServices(), getTreatments()]);
-  // Bridal has its own page, so everyday services come first.
-  const services = [...all.filter(({ slug }) => slug !== bridalSlug), ...all.filter(({ slug }) => slug === bridalSlug)];
+  const [services, treatments] = await Promise.all([getServices(), getTreatments()]);
 
   return (
     <>

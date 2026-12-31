@@ -1,8 +1,12 @@
+import Link from "next/link";
 import type { Treatment } from "@/lib/api/catalogue";
 import { formatAmount, formatDay } from "@/lib/format";
 
 /** Treatments with their prices, like a printed price list. */
 export function TreatmentList({ treatments, headingLevel: Heading }: { treatments: Treatment[]; headingLevel: "h2" | "h3" }) {
+  if (treatments.length === 0) {
+    return <p className="border-y border-line py-6"><Link href="/contact" className="font-semibold underline underline-offset-4 hover:text-rose">Ask for a price</Link></p>;
+  }
   return (
     <ul className="divide-y divide-line border-y border-line">
       {treatments.map(({ slug, name, shortDescription, price }) => (

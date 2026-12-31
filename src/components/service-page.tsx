@@ -24,15 +24,13 @@ export async function ServicePage({ service, title }: { service: ServiceDetails;
             )}
             <div className="mt-9"><ButtonLink href="/contact">Book an appointment</ButtonLink></div>
           </div>
-          <Photo path={service.imagePath} alt={service.imageAlt} priority sizes="(min-width: 768px) 50vw, 100vw" className="aspect-4/5" />
+          {service.imagePath && <Photo path={service.imagePath} alt={service.imageAlt} priority sizes="(min-width: 768px) 50vw, 100vw" className="aspect-4/5" />}
         </div>
       </div>
-      {treatments.length > 0 && (
-        <section className="page-width pt-20">
-          <h2 className="mb-8 text-5xl">Prices</h2>
-          <TreatmentList treatments={treatments} headingLevel="h3" />
-        </section>
-      )}
+      <section className="page-width pt-20">
+        <h2 className="mb-8 text-5xl">Prices</h2>
+        <TreatmentList treatments={treatments} headingLevel="h3" />
+      </section>
       {photos.length > 0 && (
         <section className="page-width pt-20">
           <h2 className="mb-8 text-5xl">Photos</h2>

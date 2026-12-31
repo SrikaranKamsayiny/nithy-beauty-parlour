@@ -20,7 +20,7 @@ export default async function HomePage() {
         <div className="flex flex-col justify-center px-5 py-16 md:px-10 lg:pl-[max(2.5rem,calc((100vw-78rem)/2+2.5rem))]">
           <h1 className="text-6xl leading-[0.95] lg:text-8xl">Look like yourself, <Accent>beautifully</Accent></h1>
           <p className="mt-7 max-w-md text-lg text-muted">
-            Bridal dressing, birthday makeup, hairstyles and eyebrow threading, done with care for the day you have in mind.
+            Bridal makeovers, skin and nail care, hair, mehandi and sarees, done with care for the day you have in mind.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <ButtonLink href="/contact">Book an appointment</ButtonLink>
